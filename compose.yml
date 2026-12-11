@@ -1,0 +1,35 @@
+# Runs on the VPS in /opt/apps/log-explorer.
+#
+# It reads every container's json-file log straight from Docker's directory, mounted
+# read-only. That needs root inside the container (the files are root-only), so the
+# container is otherwise locked down: no capabilities, read-only filesystem, no
+# privilege escalation, and it never touches the Docker socket.
+services:
+  web:
+    image: ghcr.io/${GHCR_OWNER:-kamiltrela}/log-explorer:${IMAGE_TAG:-latest}
+    container_name: logs
+    restart: unless-stopped
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      EXCLUDE_CONTAINERS: logs
+      RETENTION_DAYS: "7"
+      MAX_ROWS: "1000000"
+    volumes:
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - data:/data
+    tmpfs: [/tmp]
+    networks: [web]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+volumes:
+  data:
+
+networks:
+  web:
+    external: true
