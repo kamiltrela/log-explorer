@@ -1,5 +1,7 @@
 # Log explorer
 
+[![Deploy](https://github.com/kamiltrela/log-explorer/actions/workflows/deploy.yml/badge.svg)](https://github.com/kamiltrela/log-explorer/actions/workflows/deploy.yml)
+
 Live at **[logs.kamiltrela.com](https://logs.kamiltrela.com)**.
 
 Searchable, live logs from every container on the kamiltrela.com server: the Caddy reverse proxy, the portfolio, the status page and its worker, and the helpdesk. Built so that when something breaks, the first question ("what do the logs say?") takes one search to answer.
@@ -51,3 +53,12 @@ npm test
 ## Deploy
 
 Pushing to `main` runs typecheck, tests and build, then builds an image, pushes it to GHCR and deploys it to `/opt/apps/log-explorer` (once `DEPLOY_ENABLED` is `true`). Caddy serves it at `logs.kamiltrela.com`. See [vps-infrastructure](https://github.com/kamiltrela/vps-infrastructure).
+
+## Part of kamiltrela.com
+
+Every project runs on one self-managed VPS. The others:
+
+- **Portfolio**: [kamiltrela.com](https://kamiltrela.com) · [source](https://github.com/kamiltrela/portfolio)
+- **Uptime monitor**: [status.kamiltrela.com](https://status.kamiltrela.com) · [source](https://github.com/kamiltrela/uptime-monitor)
+- **Helpdesk**: [helpdesk.kamiltrela.com](https://helpdesk.kamiltrela.com) · [source](https://github.com/kamiltrela/helpdesk)
+- **Infrastructure and Grafana**: [grafana.kamiltrela.com](https://grafana.kamiltrela.com) · [source](https://github.com/kamiltrela/vps-infrastructure)
